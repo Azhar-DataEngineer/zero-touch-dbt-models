@@ -1,0 +1,68 @@
+-- Sample source data for demonstration
+-- This would typically be your actual data sources
+version: 2
+
+sources:
+  - name: raw_data
+    description: "Raw data sources for zero-touch demonstration"
+    tables:
+      - name: customers
+        description: "Customer information table"
+        columns:
+          - name: customer_id
+            description: "Unique customer identifier"
+            tests:
+              - unique
+              - not_null
+          - name: first_name
+            description: "Customer first name"
+          - name: last_name
+            description: "Customer last name"
+          - name: email
+            description: "Customer email address"
+          - name: created_at
+            description: "Record creation timestamp"
+          - name: updated_at
+            description: "Record last update timestamp"
+      
+      - name: orders
+        description: "Order information table"
+        columns:
+          - name: order_id
+            description: "Unique order identifier"
+            tests:
+              - unique
+              - not_null
+          - name: customer_id
+            description: "Reference to customer"
+            tests:
+              - not_null
+          - name: order_date
+            description: "Date of the order"
+          - name: total_amount
+            description: "Total order amount"
+          - name: status
+            description: "Order status"
+          - name: created_at
+            description: "Record creation timestamp"
+          - name: updated_at
+            description: "Record last update timestamp"
+      
+      - name: products
+        description: "Product information table"
+        columns:
+          - name: product_id
+            description: "Unique product identifier"
+            tests:
+              - unique
+              - not_null
+          - name: product_name
+            description: "Product name"
+          - name: category
+            description: "Product category"
+          - name: price
+            description: "Product price"
+          - name: created_at
+            description: "Record creation timestamp"
+          - name: updated_at
+            description: "Record last update timestamp"

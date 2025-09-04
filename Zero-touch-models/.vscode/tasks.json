@@ -1,0 +1,153 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Install dbt-snowflake",
+            "type": "shell",
+            "command": "pip install dbt-snowflake",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "dbt: Install Dependencies",
+            "type": "shell", 
+            "command": "dbt deps",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "dbt: Debug Connection",
+            "type": "shell",
+            "command": "dbt debug",
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "dbt: Load Sample Data",
+            "type": "shell",
+            "command": "dbt seed",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "dbt: Compile Models",
+            "type": "shell",
+            "command": "dbt compile",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "dbt: Run All Models",
+            "type": "shell",
+            "command": "dbt run",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": [],
+            "dependsOn": ["dbt: Compile Models"]
+        },
+        {
+            "label": "dbt: Run Staging Models",
+            "type": "shell",
+            "command": "dbt run --select staging",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "dbt: Run Mart Models",
+            "type": "shell",
+            "command": "dbt run --select marts",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "dbt: Run Tests",
+            "type": "shell",
+            "command": "dbt test",
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "dbt: Generate & Serve Docs",
+            "type": "shell",
+            "command": "dbt docs generate && dbt docs serve",
+            "group": "build",
+            "isBackground": true,
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Setup: Complete Project Setup",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "Install dbt-snowflake",
+                "dbt: Install Dependencies",
+                "dbt: Debug Connection"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        }
+    ]
+}
